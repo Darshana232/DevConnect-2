@@ -2,27 +2,27 @@ package com.devconnect.DevConnect.service;
 
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface DeveloperService {
 
-    /*
+    List<DeveloperResponseDTO> getAllDevelopers();
 
-     */
-    public List<Developer> getAllDevelopers();
+    /** @throws com.devconnect.DevConnect.exception.ResourceNotFoundException if no developer has this id */
+    DeveloperResponseDTO getDeveloperById(Long developerId);
 
+    /** Empty list when no developer has the skill. */
+    List<DeveloperResponseDTO> getDevelopersBySkill(String skill);
 
-    public DeveloperResponseDTO getDeveloperById(Long developerId);
+    /** @throws com.devconnect.DevConnect.exception.DuplicateResourceException if email or phone is taken */
+    DeveloperResponseDTO createDeveloper(CreateDeveloperRequestDTO createDeveloperRequestDTO);
 
-    public List<Developer> getDevelopersBySkill(String skill);
+    /** Full update (PUT). */
+    DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO updateDeveloperRequestDTO);
 
-    public DeveloperResponseDTO createDeveloper(
-            CreateDeveloperRequestDTO createDeveloperRequestDTO);
-
-
-
-
+    /** Partial update (PATCH). */
+    DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO patchDeveloperRequestDTO);
 }
