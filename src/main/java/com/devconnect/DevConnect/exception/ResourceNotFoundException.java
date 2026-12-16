@@ -1,5 +1,13 @@
 package com.devconnect.DevConnect.exception;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+/**
+ * Thrown by the service layer when a resource looked up by ID (or another field)
+ * does not exist. @ResponseStatus makes Spring answer with 404 Not Found.
+ */
+@ResponseStatus(HttpStatus.NOT_FOUND)
 public class ResourceNotFoundException extends RuntimeException {
 
     /**

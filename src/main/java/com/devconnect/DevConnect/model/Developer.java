@@ -133,6 +133,21 @@ public class Developer {
         return skills;
     }
 
+    /**
+     * Replaces the developer's skills with the given list (used by PUT/PATCH).
+     * The managed collection is cleared and refilled rather than swapped out,
+     * so Hibernate keeps tracking the same collection instance.
+     */
+    public void setSkills(List<Skill> skills) {
+        if(this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        this.skills.clear();
+        if(skills != null) {
+            this.skills.addAll(skills);
+        }
+    }
+
     public void addSkills(List<Skill> skills) {
         if(this.skills == null) {
             this.skills = new ArrayList<>();
@@ -202,6 +217,7 @@ public class Developer {
     }
 
     public int getActiveProjectCount() {
-        return projectsOwned.size();
+        // projectsOwned is null on a freshly persisted developer (never loaded from the DB)
+        return projectsOwned == null ? 0 : projectsOwned.size();
     }
 }

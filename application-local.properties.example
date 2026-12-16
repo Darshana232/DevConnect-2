@@ -1,0 +1,5 @@
+# Copy this file to application-local.properties (same folder, project root) and fill in your values.
+# application-local.properties is gitignored, so your password is never committed.
+spring.datasource.url=jdbc:postgresql://localhost:5432/devconnecta
+spring.datasource.username=devconnect_a
+spring.datasource.password=CHANGE_ME
